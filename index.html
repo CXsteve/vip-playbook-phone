@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>VIP Phone Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: sticky nav, one reading column; basics → tools → FAQs. Code colors: level = yellow/orange/red, CZ red, SZ green, type brown, scenario violet. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eef0f4; --line:#dde1e8; --fg:#18202c; --muted:#5b6577;
+  --accent:#1f5f8b; --accent-soft:#e4eef6;
+  --l1:#8a6a00; --l1-bg:#fff4cc; --l1-edge:#e0b400;
+  --l2:#a64f00; --l2-bg:#ffe6cf; --l2-edge:#e57a14;
+  --l3:#a3221b; --l3-bg:#fde0dd; --l3-edge:#d6372e;
+  --cz:#b0261d; --cz-bg:#fbdedb;
+  --sz:#1f6b43; --sz-bg:#d9f0e2;
+  --ty:#7a5230; --ty-bg:#f1e4d3;
+  --sc:#5b3fa8; --sc-bg:#ece6fb;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-code:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141b; --surface:#171d26; --sunk:#1e2530; --line:#2b3442; --fg:#e7ebf1; --muted:#9ba6b7;
+  --accent:#72b4e3; --accent-soft:#1b3245;
+  --l1:#f0cd5c; --l1-bg:#352e12; --l1-edge:#c9a21c;
+  --l2:#f4a35a; --l2-bg:#3a2514; --l2-edge:#d97a26;
+  --l3:#f58a83; --l3-bg:#3c1c1a; --l3-edge:#d8483f;
+  --cz:#f58a83; --cz-bg:#3e1d1b;
+  --sz:#72cf9b; --sz-bg:#153124;
+  --ty:#e2c29c; --ty-bg:#3a2c1f;
+  --sc:#bba8f4; --sc-bg:#2b2446; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header.top .wrap{padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.brandmark{font-weight:700;font-size:16px;margin-right:auto}
+nav.sections{display:flex;flex-wrap:wrap;gap:2px;counter-reset:n}
+nav.sections a{counter-increment:n;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;padding:5px 9px;border-radius:6px}
+nav.sections a::before{content:counter(n) " ";font-family:var(--f-code);font-size:11px;opacity:.7}
+nav.sections a:hover,nav.sections a:focus-visible{background:var(--sunk);color:var(--fg);outline:none}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h2{font-size:22px;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-family:var(--f-code);font-size:13px;color:var(--muted);font-weight:600}
+h3{font-size:15px;font-weight:600}
+section{padding-top:44px;scroll-margin-top:80px}
+.lede{color:var(--muted);max-width:66ch;margin:6px 0 18px}
+p{margin:0}
+code{font-family:var(--f-code);font-size:12.5px;font-weight:600;background:var(--sunk);padding:1px 5px;border-radius:4px}
+.chip{display:inline-block;font-family:var(--f-code);font-size:12px;font-weight:600;line-height:1.6;padding:0 7px;border-radius:5px;background:var(--sunk);color:var(--fg);white-space:nowrap;vertical-align:baseline}
+.l1{--cb:var(--l1-bg);--cf:var(--l1)} .l2{--cb:var(--l2-bg);--cf:var(--l2)} .l3{--cb:var(--l3-bg);--cf:var(--l3)}
+.cz{--cb:var(--cz-bg);--cf:var(--cz)} .sz{--cb:var(--sz-bg);--cf:var(--sz)}
+.ty{--cb:var(--ty-bg);--cf:var(--ty)} .sc{--cb:var(--sc-bg);--cf:var(--sc)} .acc{--cb:var(--accent-soft);--cf:var(--accent)}
+.chip.l1,.chip.l2,.chip.l3,.chip.cz,.chip.sz,.chip.ty,.chip.sc,.chip.acc{background:var(--cb);color:var(--cf)}
+.chip.mix{background:linear-gradient(90deg,var(--cz-bg) 50%,var(--sz-bg) 50%);color:var(--fg)}
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sunk);font-weight:600;white-space:nowrap}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td .sub{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.fine{font-size:13px;color:var(--muted);margin-top:10px}
+/* faq */
+.faq{display:grid;gap:8px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.faq summary{cursor:pointer;padding:12px 16px;font-weight:600;font-size:14.5px;list-style:none;display:flex;gap:10px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";font-family:var(--f-code);color:var(--muted);width:12px}
+.faq details[open] summary::before{content:"–"}
+.faq details.todo{border-color:var(--l3-edge);background:var(--l3-bg)}
+.faq details.todo summary{color:var(--l3)}
+.faq summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+.faq .a{padding:0 16px 14px 38px;font-size:14px;color:var(--fg);display:grid;gap:6px}
+.faq .a ul{margin:0;padding-left:17px}
+.faq .a li+li{margin-top:2px}
+.faq-tools{display:flex;gap:8px;margin-bottom:10px}
+.btn{font:inherit;font-size:13px;font-weight:500;padding:5px 11px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* codes */
+.codegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.codegroup h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+.codegroup dl{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.codegroup .row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.codegroup .row:last-child{border-bottom:0}
+.codegroup dt,.codegroup dd{margin:0}
+/* rules */
+.rules{list-style:none;padding:0;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.rules li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.rules li:last-child{border-bottom:0}
+.rules b{display:block;font-weight:600;margin-bottom:2px}
+.rules span.d{color:var(--muted)}
+/* levels */
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.level{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.level .head{padding:12px 16px;background:var(--hb);border-bottom:3px solid var(--he)}
+.level .head .tag{font-family:var(--f-code);font-size:12px;font-weight:600;color:var(--hc)}
+.level .head h3{font-size:17px;margin-top:2px}
+.level.lv1{--hb:var(--l1-bg);--he:var(--l1-edge);--hc:var(--l1)}
+.level.lv2{--hb:var(--l2-bg);--he:var(--l2-edge);--hc:var(--l2)}
+.level.lv3{--hb:var(--l3-bg);--he:var(--l3-edge);--hc:var(--l3)}
+.level .body{padding:12px 16px 16px;display:grid;gap:12px;font-size:14px}
+.level .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin-bottom:3px}
+.level ul{margin:0;padding-left:17px}
+.level li+li{margin-top:2px}
+.level .quote{font-style:italic;color:var(--muted)}
+.callout{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;font-size:14px;display:grid;gap:4px}
+/* scenarios */
+.filter{margin-bottom:12px}
+.filter input{font:inherit;font-size:14px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:min(100%,360px)}
+.filter input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.card h3{margin-bottom:6px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.card ul{margin:0;padding-left:17px;font-size:14px}
+.card li+li{margin-top:3px}
+/* matrix */
+td.c1{background:color-mix(in srgb,var(--l1-bg) 45%,var(--surface))}
+td.c2{background:color-mix(in srgb,var(--l2-bg) 45%,var(--surface))}
+td.c3{background:color-mix(in srgb,var(--l3-bg) 45%,var(--surface))}
+th.h1{color:var(--l1)} th.h2{color:var(--l2)} th.h3{color:var(--l3)}
+.mx{min-width:760px;table-layout:fixed}
+.mx th:first-child,.mx td:first-child{width:150px}
+.mx ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.mx li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:baseline;line-height:1.4}
+.mx li .if{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.mx li .if::after{content:" →"}
+.mx .same{color:var(--muted);font-style:italic}
+/* finder */
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:16px;font-size:13px}
+.flow span.s{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.flow span.a{color:var(--muted)}
+.finder{background:var(--surface);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+.finder .pick{padding:18px;border-right:1px solid var(--line);display:grid;gap:18px;align-content:start}
+.finder .out{padding:18px 20px;min-width:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin-bottom:6px;padding:0}
+.opts{display:grid;gap:4px}
+.opts button{font:inherit;font-size:14px;text-align:left;padding:6px 10px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center}
+.opts button .chip{justify-self:start}
+.opts button:hover{border-color:var(--accent)}
+.opts button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.opts button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.pathcode{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.pc{display:inline-flex;align-items:center;gap:3px;font-family:var(--f-code);font-weight:600}
+.pc .dot{color:var(--muted)}
+.note{font-size:14px;padding:8px 12px;border-radius:8px;margin-bottom:12px}
+.note.n2{background:var(--l2-bg)} .note.n3{background:var(--l3-bg)} .note.na{background:var(--accent-soft)}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:s}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px}
+ol.steps>li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--surface);display:grid;place-items:center;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+.step-t{font-weight:600}
+.step-d{color:var(--muted);font-size:14px;margin-top:1px}
+.br{margin-top:8px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.br div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:6px 10px;font-size:13.5px;border-bottom:1px solid var(--line)}
+.br div:last-child{border-bottom:0}
+.br b{font-weight:600}
+.status{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+@media (max-width:820px){.levels,.codegrid,.cards{grid-template-columns:minmax(0,1fr)}.finder{grid-template-columns:minmax(0,1fr)}.finder .pick{border-right:0;border-bottom:1px solid var(--line)}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
+<style>
+.say{margin-top:6px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:6px;font-size:14px}
+.say::before{content:"Say: ";font-weight:600;color:var(--accent)}
+.dont{margin-top:6px;padding:8px 12px;border-left:3px solid var(--l3-edge);background:var(--l3-bg);border-radius:6px;font-size:14px}
+.dont::before{content:"Don't say: ";font-weight:600;color:var(--l3)}
+.formline{margin-top:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:8px;font-size:14px;background:var(--sunk)}
+.new{font:600 11px var(--f-code);color:var(--sc);background:var(--sc-bg);border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:1px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:12px}
+.box h3{font-size:16px;margin:0 0 6px}
+.box p{margin:6px 0}
+.box ul,.box ol{margin:6px 0;padding-left:20px}
+.box li+li{margin-top:4px}
+.grs{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:gr}
+.grs li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px}
+.grs li h3{font-size:17px;margin:0 0 4px}
+.grs li h3 .num{font-family:var(--f-code);color:var(--accent);margin-right:8px}
+.grs li p{margin:6px 0}
+.grs li .goal{font-weight:600}
+.grs li li{background:none;border:0;padding:0;border-radius:0;margin:2px 0}
+.scripts{display:grid;gap:12px}
+.script{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.script h3{font-size:16px;margin:0 0 2px}
+.script .when{font-size:13.5px;color:var(--muted);margin-bottom:4px}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.types{grid-template-columns:1fr}}
+.type{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.type h3{font-size:17px;margin:0 0 4px}
+.type .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin:10px 0 2px}
+.type p{margin:4px 0;font-size:14px}
+.type ul{margin:4px 0;padding-left:18px;font-size:14px}
+.banner{background:var(--l1-bg);border:1px solid var(--l1-edge);border-radius:10px;padding:12px 16px;margin:16px 0 0;font-size:14.5px}
+td.term{white-space:nowrap;font-weight:600}
+nav.sections a.active{background:var(--accent-soft);color:var(--accent);font-weight:600;box-shadow:inset 3px 0 0 var(--accent)}
+@media (min-width:900px){
+  body{padding-left:240px}
+  header.top{position:fixed;top:0;left:0;bottom:0;width:240px;border-bottom:0;border-right:1px solid var(--line);overflow-y:auto}
+  header.top .wrap{display:block;max-width:none;padding:22px 14px}
+  .brandmark{margin:0 0 16px 10px;font-size:15px;line-height:1.35}
+  nav.sections{flex-direction:column;flex-wrap:nowrap;gap:2px}
+  nav.sections a{font-size:14px;padding:9px 12px;border-radius:8px}
+  section{scroll-margin-top:16px}
+}
+@media (max-width:899px){
+  nav.sections{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}
+  nav.sections a{white-space:nowrap}
+}
+.sc-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:10px}
+.sc-tools .filter{flex:1 1 260px;margin:0}
+.ruler{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ruler .scroll{overflow-x:auto}
+.ruler .track{display:grid;grid-template-columns:repeat(9,minmax(80px,1fr));min-width:760px}
+.ruler .zone{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:6px 8px;color:var(--zc);background:var(--zb);border-bottom:4px solid var(--zc)}
+.ruler .c{text-align:center;padding:10px 4px 8px;font-size:13px;background:var(--zb);border-bottom:1px solid var(--line)}
+.ruler .c .n{font-size:11.5px;color:var(--muted)}
+.ruler .c .amt{font-weight:700;font-size:15px}
+.ruler .c .dt{font-family:var(--f-code);font-size:12.5px}
+.ruler .c .ago{font-size:12px;color:var(--zc);font-weight:600}
+.ruler .cut{border-left:3px dashed var(--cz)}
+.ruler .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:8px}
+.z-sz{--zc:var(--sz);--zb:var(--sz-bg)} .z-cz{--zc:var(--cz);--zb:var(--cz-bg)} .z-tr{--zc:var(--muted);--zb:var(--sunk)} .z-td{--zc:var(--accent);--zb:var(--accent-soft)}
+.formbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.formbar .btn,.formline .btn{text-decoration:none}
+.opts button{grid-template-columns:1fr}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brandmark">VIP Membership Playbook · Phone</div>
+    <nav class="sections" aria-label="Sections">
+      <a href="#how">How VIP Works</a><a href="#rules">Ground Rules</a><a href="#terms">Terms</a><a href="#levels">Customer Levels</a><a href="#types">Customer Types</a><a href="#call">Call Flow</a><a href="#scripts">Scripts</a><a href="#finder">Path Finder</a><a href="#scenarios">Scenarios</a><a href="#log">Logging</a><a href="#brands">Brands</a><a href="#faqs">FAQs</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+
+  <!-- 01 HOW VIP WORKS -->
+  <section id="how">
+    <h2><span class="n">01</span>How VIP Works</h2>
+    <p class="lede">Before you take a VIP call, understand how the customer got the membership. It explains why most callers are surprised, and why we never argue with them.</p>
+
+    <div class="box">
+      <h3>How a customer is enrolled</h3>
+      <ol>
+        <li>The customer places an order on one of our brand websites.</li>
+        <li>They are <b>enrolled in the VIP membership automatically</b> when they place that order.</li>
+        <li>The checkout page says they will be enrolled, that they can cancel anytime, and links to the cancellation portal.</li>
+        <li>After a free trial (10, 14 or 21 days depending on the brand), the membership is charged <b>every 28 days</b> until it is cancelled.</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>Why customers call surprised</h3>
+      <ul>
+        <li>There is <b>no confirmation email</b> about the VIP membership.</li>
+        <li>There is <b>no label or line on their order</b> showing the membership.</li>
+        <li>The note on the checkout page is easy to miss, and most customers miss it.</li>
+        <li>So the first time most customers notice the membership is when they see a charge on their bank or card statement. <b>Most callers already saw the charge; that is why they are calling.</b></li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Our approach on every call</h3>
+      <ul>
+        <li><b>Never argue</b> and never point the customer to the checkout page. It's true the checkout page mentions it, but saying so only makes the customer angrier and pushes them toward their bank.</li>
+        <li><b>Explain the value</b> of the membership and how they can take advantage of it.</li>
+        <li><b>Offer once.</b> If they refuse, or the call escalates, cancel and refund as this playbook says.</li>
+      </ul>
+      <div class="dont">It was written on the checkout page. · You agreed to this when you ordered. · You should have read the terms.</div>
+      <div class="say">I completely understand, and I'm sorry this wasn't clear. Let me explain what this charge is and take care of it for you.</div>
+    </div>
+  </section>
+
+  <!-- 02 GROUND RULES -->
+  <section id="rules">
+    <h2><span class="n">02</span>Ground Rules</h2>
+    <p class="lede">Five rules, from most important to least. They apply to every VIP call, on every brand. When you're unsure what to do, come back to these.</p>
+    <ol class="grs">
+      <li>
+        <h3><span class="num">GR-1</span>Critical Zone charges: offer once, then refund when the customer insists</h3>
+        <p><b>What it is:</b> Critical Zone charges are VIP charges made in the <b>last 120 days</b>. The customer can still dispute these with their bank.</p>
+        <p class="goal">Goal: the customer never needs to contact their bank.</p>
+        <p><b>What you do:</b> offer the retention offer once. If the customer still insists on a refund, refund <b>every</b> Critical Zone charge, including the ones the customer didn't mention.</p>
+        <p class="hint">Example: the customer calls about the $49.99 charge from last week. Reign shows three VIP charges in the last 120 days. If they insist on a refund, you refund all three, not just last week's.</p>
+      </li>
+      <li>
+        <h3><span class="num">GR-2</span>Safe Zone charges: never bring them up</h3>
+        <p><b>What it is:</b> Safe Zone charges are VIP charges made <b>more than 120 days ago</b>. The customer can no longer dispute these with their bank.</p>
+        <p class="goal">Goal: these are the charges we try to save.</p>
+        <p><b>What you do:</b> don't mention, hint at or share these charges with the customer. Only discuss them if the customer brings them up first (for example "I've been charged since March"). When they do, offer a 50% refund on them (Scripts section).</p>
+      </li>
+      <li>
+        <h3><span class="num">GR-3</span>Escalation / High-Risk: never push back, refund in full</h3>
+        <p class="goal">Goal: never let a call reach this point. That's why we explain the value and offer only once.</p>
+        <p><b>It counts as an escalation when, after you offered retention, the customer:</b></p>
+        <ul>
+          <li>still insists on a refund;</li>
+          <li>asks for a supervisor or manager;</li>
+          <li>mentions their bank, a dispute or chargeback, a lawyer or legal action, the BBB, reviews or social media;</li>
+          <li>is shouting, swearing or clearly escalating.</li>
+        </ul>
+        <p><b>What you do:</b> don't push back and never argue. Cancel and process a <b>full refund</b>: every Critical Zone charge plus every older charge the customer mentioned, whatever its age. If a supervisor is requested, use the hold script (Scripts section). There is no need to transfer, because you can process the refund yourself.</p>
+      </li>
+      <li>
+        <h3><span class="num">GR-4</span>Explain the VIP value, and answer as the brand</h3>
+        <p><b>What you do:</b> before you offer anything, understand how the membership could help this customer (do they reorder? buy gifts?), and explain the value properly: member pricing, free shipping, early access to new products and sales. A well-explained value is what makes the offer work.</p>
+        <p>Always answer as the brand of the line that rang ("Thank you for calling Hematos…"). If the membership is on a different one of our brands, help them anyway and log it under the membership's brand.</p>
+      </li>
+      <li>
+        <h3><span class="num">GR-5</span>Log every VIP cancellation or refund request in the tracker form</h3>
+        <p><b>What you do:</b> submit the <a href="https://docs.google.com/forms/d/e/1FAIpQLSfoIS0Pj4FnuwCOrfEmiAk0_v6py6EWvNk7CHEtcNdn0CtVaA/viewform" target="_blank" rel="noopener"><b>CS Phone – VIP Tracker</b> form</a> for every cancellation, refund or accepted discount, before you take the next call. The form <b>is</b> the request: our team processes it within 24 hours. You don't cancel or refund in Reign yourself; Reign is view-only for phone agents.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 03 TERMS -->
+  <section id="terms">
+    <h2><span class="n">03</span>Terms</h2>
+    <p class="lede">Every term used on this page, in plain words. The email team uses the same terms, so a case means the same thing to everyone.</p>
+
+    <h3 style="margin:18px 0 8px">Charges</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Term</th><th>What it means</th><th>What you do</th></tr></thead>
+      <tbody>
+        <tr><td class="term"><span class="chip cz">Critical Zone</span></td><td>A VIP charge made <b>0–120 days ago</b>. Still disputable at the customer's bank, so it's the charge most likely to become a chargeback.</td><td>Offer once. If the customer insists on a refund, refund all of them, mentioned or not (GR-1).</td></tr>
+        <tr><td class="term"><span class="chip sz">Safe Zone</span></td><td>A VIP charge made <b>121 or more days ago</b>. No longer disputable at the bank.</td><td>Never bring it up. Only if the customer mentions it: offer a 50% refund (GR-2).</td></tr>
+      </tbody>
+    </table></div>
+    <p class="hint">How to tell: open the customer in Reign and look at the processed date of <b>each</b> VIP charge. Count the days back from today. Don't assume; check each charge.</p>
+
+    <div class="ruler" aria-label="Example of seven VIP charges split into Safe Zone and Critical Zone">
+      <b>Example: a customer with 7 VIP charges, calling today (Dec 3, 2026)</b>
+      <p class="hint" style="margin:2px 0 10px">The membership charges every 28 days after the free trial. Oldest on the left, today on the right. The dashed line is 120 days ago (Aug 5).</p>
+      <div class="scroll"><div class="track">
+        <div class="zone z-tr">Order + trial</div>
+        <div class="zone z-sz" style="grid-column:span 2">Safe Zone · 121+ days · don't bring up</div>
+        <div class="zone z-cz cut" style="grid-column:span 5">Critical Zone · last 120 days · refund all if customer insists</div>
+        <div class="zone z-td">Today</div>
+        <div class="c z-tr"><div class="n">Order placed</div><div class="amt">Trial</div><div class="dt">May 30</div><div class="ago">14-day free trial</div></div>
+        <div class="c z-sz"><div class="n">Charge 1</div><div class="amt">$49.99</div><div class="dt">Jun 13</div><div class="ago">173 days ago</div></div>
+        <div class="c z-sz"><div class="n">Charge 2</div><div class="amt">$49.99</div><div class="dt">Jul 11</div><div class="ago">145 days ago</div></div>
+        <div class="c z-cz cut"><div class="n">Charge 3</div><div class="amt">$49.99</div><div class="dt">Aug 8</div><div class="ago">117 days ago</div></div>
+        <div class="c z-cz"><div class="n">Charge 4</div><div class="amt">$49.99</div><div class="dt">Sep 5</div><div class="ago">89 days ago</div></div>
+        <div class="c z-cz"><div class="n">Charge 5</div><div class="amt">$49.99</div><div class="dt">Oct 3</div><div class="ago">61 days ago</div></div>
+        <div class="c z-cz"><div class="n">Charge 6</div><div class="amt">$49.99</div><div class="dt">Oct 31</div><div class="ago">33 days ago</div></div>
+        <div class="c z-cz"><div class="n">Charge 7</div><div class="amt">$49.99</div><div class="dt">Nov 28</div><div class="ago">5 days ago</div></div>
+        <div class="c z-td"><div class="n">Customer calls</div><div class="amt">Dec 3</div><div class="dt">&nbsp;</div><div class="ago">"What's this $49.99?"</div></div>
+      </div></div>
+      <div class="box" style="margin-top:12px">
+        <h3>What the agent does in this example</h3>
+        <ul>
+          <li>The customer only asks about the <b>Nov 28</b> charge. Explain the value and offer the Retention Offer once.</li>
+          <li>If they insist on a refund: refund <b>charges 3 to 7, all five Critical Zone charges ($249.95)</b>, not just Nov 28 (GR-1).</li>
+          <li><b>Charges 1 and 2 ($99.98)</b> are Safe Zone. Don't mention them (GR-2).</li>
+          <li>Only if the customer says something like "I've been charged since June": offer 50% of charges 1 and 2 ($49.99). If they still insist or escalate, refund them in full (GR-3).</li>
+          <li>Watch charge 3: Aug 8 is <b>117 days</b> ago, so it's still Critical Zone. Always count each charge; don't guess from the month.</li>
+        </ul>
+      </div>
+      <div class="legend"><span><span class="chip sz">Safe Zone</span> no longer disputable at the bank</span><span><span class="chip cz">Critical Zone</span> still disputable at the bank</span></div>
+    </div>
+
+    <h3 style="margin:18px 0 8px">Offers</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Term</th><th>What it means</th><th>When you use it</th></tr></thead>
+      <tbody>
+        <tr><td class="term"><span class="chip">VIP Value Recap</span></td><td>Explaining what the membership is and what the customer gets from it: member pricing, free shipping, early access. No discount involved.</td><td>On every call, before any offer (GR-4).</td></tr>
+        <tr><td class="term"><span class="chip acc">Retention Offer</span><br><span class="hint">also written SRO</span></td><td>Keeping the membership <b>active at 65% off</b>. Mamafique: $13.99 instead of $39.99. All other brands: $17.50 instead of $49.99, every 28 days.</td><td>Once per call, before cancelling. Not for Retention Not Appropriate or Discounted Rate customers, and not once the call has escalated.</td></tr>
+        <tr><td class="term"><span class="chip sz">50% Refund Offer</span><br><span class="hint">also written RSO</span></td><td>A <b>50% refund on Safe Zone charges</b> (older than 120 days) that the customer mentioned. Critical Zone charges are always refunded in full.</td><td>Only when the customer brings up older charges. If they still insist after the 50% offer, it's an escalation: refund in full (GR-3).</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 style="margin:18px 0 8px">What the customer is asking for</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Term</th><th>What it means</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td class="term"><span class="chip">Charge Inquiry</span></td><td>The customer only wants to know what the charge is. They haven't asked to cancel or for a refund yet.</td><td>"I see a $49.99 charge from TrueHealthic. What is this?"</td></tr>
+        <tr><td class="term"><span class="chip">Cancel Only</span></td><td>The customer wants the membership stopped but hasn't asked for money back.</td><td>"I don't want this. Please cancel it."</td></tr>
+        <tr><td class="term"><span class="chip">Cancel + Refund</span></td><td>The customer wants the membership stopped and their money back.</td><td>"Cancel this and give me my money back."</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- 04 LEVELS -->
+  <section id="levels">
+    <h2><span class="n">04</span>Customer Levels</h2>
+    <p class="lede">The level describes how the customer is feeling and how far the call has gone. Decide it in the first minute and keep listening, because a customer can move up a level during the call.</p>
+    <div class="levels">
+      <article class="level lv1">
+        <div class="head"><div class="tag">LEVEL 1 · YELLOW</div><h3>Calm: inquiring about the charge</h3></div>
+        <div class="body">
+          <div><div class="k">What it means</div><p>The customer called calm or confused, asking about a VIP charge they saw on their bank or card statement. They want to understand it, or calmly ask to cancel it. Most already saw the charge; that's why they called.</p></div>
+          <div><div class="k">Sounds like</div><p class="quote">"I see a charge from Hemaris and I don't know what it is." · "Is this a scam?" · "I don't remember signing up for anything."</p></div>
+          <div><div class="k">What you do</div><ul><li>Explain the charge and the VIP value</li><li>Offer the Retention Offer once</li><li>Still wants to cancel → cancel</li><li>Insists on a refund → refund all Critical Zone charges</li></ul></div>
+        </div>
+      </article>
+      <article class="level lv2">
+        <div class="head"><div class="tag">LEVEL 2 · ORANGE</div><h3>Upset: frustrated, but still listening</h3></div>
+        <div class="body">
+          <div><div class="k">What it means</div><p>The customer is annoyed or frustrated about being charged, but is still talking with you and listening to what you say. Not yet threatening, shouting or asking for a supervisor.</p></div>
+          <div><div class="k">Sounds like</div><p class="quote">"I never agreed to this and I'm really annoyed." · "Why am I being charged every month?" · "This is ridiculous."</p></div>
+          <div><div class="k">What you do</div><ul><li>Acknowledge their frustration first</li><li>Explain briefly, then offer the Retention Offer once</li><li>Insists → cancel and refund all Critical Zone charges straight away</li><li>Don't repeat the offer</li></ul></div>
+        </div>
+      </article>
+      <article class="level lv3">
+        <div class="head"><div class="tag">LEVEL 3 · RED</div><h3>Escalation / High-Risk</h3></div>
+        <div class="body">
+          <div><div class="k">What it means</div><p>The call has escalated: after an offer the customer still insists, asks for a supervisor, mentions their bank, a lawyer or the BBB, or is shouting. This is the point we try never to reach (GR-3).</p></div>
+          <div><div class="k">Sounds like</div><p class="quote">"I want to speak to your supervisor." · "I'm calling my bank." · "I'll report you to the BBB." · "My lawyer will contact you."</p></div>
+          <div><div class="k">What you do</div><ul><li>No more offers. Don't push back</li><li>Supervisor asked → use the hold script</li><li>Cancel + full refund: all Critical Zone charges + every older charge mentioned</li><li>Unclear which older charges → refund every VIP charge</li></ul></div>
+        </div>
+      </article>
+    </div>
+    <div class="note na">"Scam" or "fraud" said on its own is usually Level 1: the customer just doesn't recognize the charge. "Fraud" together with "my bank" or "dispute" is Level 3.</div>
+  </section>
+
+  <!-- 05 TYPES -->
+  <section id="types">
+    <h2><span class="n">05</span>Customer Types</h2>
+    <p class="lede">The type describes the customer's situation. Check whether any of the last three apply; if none do, the customer is Standard.</p>
+    <div class="types">
+      <article class="type">
+        <h3>Standard</h3>
+        <p>A regular customer who ordered for themselves and has the VIP membership. None of the other types apply.</p>
+        <div class="k">What you do</div>
+        <p>Follow the normal flow: explain the value, offer once, then cancel and refund as needed.</p>
+      </article>
+      <article class="type">
+        <h3>One-Time Purchase or Gift</h3>
+        <p>The customer only meant to buy once, or bought the order as a <b>gift for someone else</b>, and then got VIP charges. Any brand.</p>
+        <div class="k">What you do</div>
+        <p>Same flow as Standard. When explaining the value, focus on what fits them: member pricing and free shipping on the next gift or occasional order. Log Reason "Gift Giver" for gifts.</p>
+      </article>
+      <article class="type">
+        <h3>Retention Not Appropriate</h3>
+        <p>The customer's situation makes a retention offer <b>inappropriate or insensitive</b>, so we don't offer one at all.</p>
+        <div class="k">Examples</div>
+        <ul><li>Their order was cancelled or returned</li><li>A problem with the product</li><li>A medical reason, pregnancy loss, a death in the family or a family emergency</li></ul>
+        <div class="k">What you do</div>
+        <p>No Retention Offer and no 50% offer. Be kind, cancel, and refund every Critical Zone charge plus any older charges they mention, in full.</p>
+      </article>
+      <article class="type">
+        <h3>Discounted Rate</h3>
+        <p>The customer's subscription rate <b>has already been discounted</b>: they already pay the 65%-off rate ($17.50, or $13.99 for Mamafique) because they accepted the offer before.</p>
+        <div class="k">What you do</div>
+        <p>Don't offer the Retention Offer again; they already have it. Cancel if asked. If they insist on a refund, refund all Critical Zone charges. Older charges they mention: offer 50%.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 06 CALL FLOW -->
+  <section id="call">
+    <h2><span class="n">06</span>Call Flow</h2>
+    <p class="lede">The order of every VIP call. Each step has a matching script in the next section, and the Path Finder gives the exact middle part for your customer.</p>
+    <ol class="steps">
+      <li><div><div class="step-t">Open the call</div><div class="step-d">Greet as the brand of the line that rang, with your name and agent number. (Script 1)</div></div></li>
+      <li><div><div class="step-t">Listen, then verify</div><div class="step-d">Let the customer finish. Then ask for their full name and the order number or the email on the order. (Script 2)</div></div></li>
+      <li><div><div class="step-t">Check Reign</div><div class="step-d">Find the customer and their VIP charges. Note each charge's date: Critical Zone (0–120 days) or Safe Zone (121+ days). Look for dispute flags.</div></div></li>
+      <li><div><div class="step-t">Identify the customer</div><div class="step-d">Before you explain or offer anything, know who you're talking to. Answer these four questions; together they tell you whether to offer retention, go straight to a refund, or something else. The Path Finder gives the exact steps for your answers.</div>
+        <div class="br">
+          <div><b>1. Level</b><span>Calm and asking about the charge (Level 1), upset but listening (Level 2), or escalated (Level 3)?</span></div>
+          <div><b>2. Type</b><span>Standard, One-Time Purchase or Gift, Retention Not Appropriate, or Discounted Rate?</span></div>
+          <div><b>3. Asking for</b><span>Just asking about the charge, cancel only, or cancel and refund?</span></div>
+          <div><b>4. Charges</b><span>Which charges are Critical Zone? Did the customer mention any older Safe Zone charges?</span></div>
+        </div>
+        <div class="step-d" style="margin-top:10px"><b>What your answers tell you:</b></div>
+        <div class="br">
+          <div><b>Escalated (Level 3)</b><span>No offer. Don't push back. Cancel and full refund (GR-3).</span></div>
+          <div><b>Retention Not Appropriate</b><span>No offer at all. Be kind, cancel, and refund in full if they ask.</span></div>
+          <div><b>Discounted Rate</b><span>No Retention Offer (they already have it). Cancel; refund the Critical Zone charges if they insist.</span></div>
+          <div><b>Everyone else</b><span>Level 1 or 2, Standard or One-Time Purchase or Gift: explain the value, offer the Retention Offer once, then cancel or refund if they decline.</span></div>
+          <div><b>Older charges mentioned</b><span>After refunding the Critical Zone charges, offer 50% on those older charges.</span></div>
+          <div><b>Just asking</b><span>Explain and offer once. Nothing changes unless they ask to cancel or for a refund.</span></div>
+        </div></div></li>
+      <li><div><div class="step-t">Explain the charge and the VIP value</div><div class="step-d">Apologize that it wasn't clear, explain what VIP is, and explain the value for this customer. Never argue. (Script 3)</div></div></li>
+      <li><div><div class="step-t">Offer once</div><div class="step-d">Retention Offer (65% off), unless the customer is Retention Not Appropriate, Discounted Rate, or the call has escalated. (Script 4)</div></div></li>
+      <li><div><div class="step-t">Resolve</div><div class="step-d">Accepted → keep it active at the new rate. Declined → cancel, and refund if they insist. Older charges mentioned → 50% offer. Escalation → full refund. (Scripts 5–9)</div></div></li>
+      <li><div><div class="step-t">Confirm on the call</div><div class="step-d">Repeat exactly what you did: cancelled or kept, the refund amount, and 3–5 business days. (Script 10)</div></div></li>
+      <li><div><div class="step-t">Log it</div><div class="step-d">Submit the <a href="https://docs.google.com/forms/d/e/1FAIpQLSfoIS0Pj4FnuwCOrfEmiAk0_v6py6EWvNk7CHEtcNdn0CtVaA/viewform" target="_blank" rel="noopener">CS Phone – VIP Tracker form</a> before the next call.</div></div></li>
+      <li><div><div class="step-t">Close the call</div><div class="step-d">Ask if there's anything else, thank them using the brand name. (Script 11)</div></div></li>
+    </ol>
+  </section>
+
+  <!-- 07 SCRIPTS -->
+  <section id="scripts">
+    <h2><span class="n">07</span>Scripts</h2>
+    <p class="lede">Read these out loud or use them as a guide. Replace anything in [brackets]. You can use your own words, as long as the meaning stays the same.</p>
+    <div class="scripts">
+      <div class="script"><h3>1. Opening</h3><div class="when">At the start of every call.</div>
+        <div class="say">Thank you for calling [Brand] Customer Support. My name is [name], agent number [number]. How can I help you today?</div></div>
+
+      <div class="script"><h3>2. Verify the customer</h3><div class="when">After they explain why they called.</div>
+        <div class="say">I'd be happy to help you with that. May I have your full name, and your order number or the email address you used for your order?</div></div>
+
+      <div class="script"><h3>3. Explain the charge and the VIP value</h3><div class="when">Once you've found the charges in Reign. Adjust the trial length and benefits to the brand.</div>
+        <div class="say">Thank you for waiting. I can see the charge is for the [Brand] VIP membership, and I'm sorry that wasn't clear. When you placed your order on [date], the membership was included, and after a [14]-day free trial it renews every 28 days. As a VIP member you get member-only pricing on all our products, free shipping on your orders, and early access to new products and sales. A lot of our customers use it to save on their regular orders.</div>
+        <div class="dont">It says so on the checkout page. · You agreed to it when you ordered.</div></div>
+
+      <div class="script"><h3>4. Retention Offer (65% off)</h3><div class="when">Once, right after the value explanation. Skip for Retention Not Appropriate, Discounted Rate and escalated calls.</div>
+        <div class="say">Since you're already a member, what I can do for you today is keep your membership at 65% off. That means instead of $49.99, you'd only pay $17.50 every 28 days, and you keep all the member benefits: the member pricing, free shipping and early access. Would you like me to keep it active at that rate for you?</div>
+        <p class="hint">Mamafique: "$13.99 instead of $39.99". If they say yes, confirm the new rate and log Request "Apply Discount", Reason "Discount Accepted".</p></div>
+
+      <div class="script"><h3>5. Declined: cancel only</h3><div class="when">They decline the offer and only want the membership stopped.</div>
+        <div class="say">No problem at all. I've cancelled your VIP membership effective today, so you won't be charged again.</div></div>
+
+      <div class="script"><h3>6. Refund all Critical Zone charges</h3><div class="when">They decline the offer and insist on a refund. Refund every charge from the last 120 days, even ones they didn't mention (GR-1).</div>
+        <div class="say">I understand. I've cancelled your membership, so there won't be any more charges. I've also processed a full refund for your membership charges from [months], [number] charges for a total of $[amount]. You'll see it back on your card within 3 to 5 business days, depending on your bank.</div></div>
+
+      <div class="script"><h3>7. Older charges: 50% Refund Offer</h3><div class="when">Only if the customer brings up charges older than 120 days themselves (GR-2). Do this after refunding the Critical Zone charges.</div>
+        <div class="say">I've cancelled your membership and refunded the [number] charges from [months], $[amount]. Unfortunately, I'm not able to refund the earlier charges from [months] in full, because the membership benefits were active and available to you during those months. What I can do is refund 50% of those charges for you, which is $[amount]. Would that work for you?</div>
+        <p class="hint">Accepts → log Request "Cancel and Refund"; Amount = Critical Zone total + 50% of the older charges. Still insists or escalates → Script 9.</p></div>
+
+      <div class="script"><h3>8. Not sure which older charges</h3><div class="when">The customer says "all of them" or "for months" and you need to know which older charges they mean.</div>
+        <div class="say">I want to make sure I look at the right charges for you. Since when have you been seeing these charges, or which ones are you asking about?</div></div>
+
+      <div class="script"><h3>9. Escalation: full refund</h3><div class="when">After an offer the customer still insists, mentions their bank, a lawyer, the BBB or reviews, or is shouting (GR-3). Don't push back.</div>
+        <div class="say">I completely understand, and I'm sorry for the frustration. I don't want you to have to deal with this any further, so I've cancelled your membership and processed a full refund of $[total]. It will be back on your card within 3 to 5 business days, and you won't be charged again.</div></div>
+
+      <div class="script"><h3>9a. Customer asks for a supervisor</h3><div class="when">The customer says "I want to speak to a supervisor" or "I didn't authorize this, get me a manager". There is no need to transfer, because you can process the refund yourself. Use the hold to check in with your supervisor or team lead, then come back with the resolution.</div>
+        <div class="say">I understand. Let me speak with my supervisor quickly. May I place you on a brief hold?</div>
+        <p class="hint">Place the call on hold for 1–2 minutes. Message your supervisor or team lead if you need to.</p>
+        <div class="say">Thank you so much for holding. I spoke with my supervisor, and there's no need to transfer you; I'm able to take care of this for you right now. I've cancelled your membership and processed a full refund of $[total]. It will be back on your card within 3 to 5 business days.</div></div>
+
+      <div class="script"><h3>10. Confirm before ending</h3><div class="when">Always, after you decide the outcome.</div>
+        <div class="say">Just to confirm: your VIP membership is [cancelled / now at $17.50 every 28 days], and [a refund of $[amount] will be back on your card within 3 to 5 business days / no refund was needed]. Do you have any questions about that?</div></div>
+
+      <div class="script"><h3>11. Closing</h3><div class="when">End of every call.</div>
+        <div class="say">Is there anything else I can help you with today? Thank you for calling [Brand], [customer name]. Have a wonderful day.</div></div>
+
+      <div class="script"><h3>Extra: customer wants to cancel themselves</h3><div class="when">If they ask how to cancel on their own in the future.</div>
+        <div class="say">You can manage or cancel your membership anytime at cancel.[brand].com.</div></div>
+    </div>
+  </section>
+
+  <!-- 08 PATH FINDER -->
+  <section id="finder">
+    <h2><span class="n">08</span>Path Finder</h2>
+    <p class="lede">Choose the four answers on the left. The right side shows exactly what to do, what to say, and what to log in the form, for this customer.</p>
+    <div class="finder">
+      <div class="pick">
+        <fieldset><legend>1. Customer level</legend><div class="opts" data-q="level"></div><div class="hint" id="level-hint"></div></fieldset>
+        <fieldset><legend>2. Customer type</legend><div class="opts" data-q="type"></div><div class="hint" id="type-hint"></div></fieldset>
+        <fieldset><legend>3. What are they asking for?</legend><div class="opts" data-q="req"></div></fieldset>
+        <fieldset><legend>4. Did they mention older charges (more than 120 days)?</legend><div class="opts" data-q="ch"></div><div class="hint">Critical Zone charges (last 120 days) are always refunded in full if the customer insists on a refund, mentioned or not. This question is only about older Safe Zone charges.</div></fieldset>
+      </div>
+      <div class="out" aria-live="polite" id="result"></div>
+    </div>
+  </section>
+
+  <!-- 09 SCENARIOS -->
+  <section id="scenarios">
+    <h2><span class="n">09</span>Scenarios</h2>
+    <p class="lede">Special situations on VIP calls. Type a word to search.</p>
+    <div class="filter"><label for="sfilter" class="hint" style="display:block;margin:0 0 4px">Search scenarios</label><input id="sfilter" type="search" placeholder="e.g. bank, trial, supervisor, proof"></div>
+    <div class="faq-tools"><button class="btn" type="button" id="sc-open">Open all</button><button class="btn" type="button" id="sc-close">Close all</button></div>
+    <div class="faq" id="cards"></div>
+  </section>
+
+  <!-- 10 LOGGING -->
+  <section id="log">
+    <h2><span class="n">10</span>Logging</h2>
+    <p class="lede">Log every VIP cancellation, refund or accepted discount in the <a href="https://docs.google.com/forms/d/e/1FAIpQLSfoIS0Pj4FnuwCOrfEmiAk0_v6py6EWvNk7CHEtcNdn0CtVaA/viewform" target="_blank" rel="noopener"><b>CS Phone – VIP Tracker</b> form</a>, before you take the next call. The form <b>is</b> the request: our team processes it within 24 hours (GR-5). Calls where nothing changed don't need logging.</p>
+
+    <div class="formbar"><a class="btn" href="https://forms.gle/x63E547JwaGNcF3MA" target="_blank" rel="noopener">Open the VIP Tracker form</a></div>
+
+    <h3 style="margin:22px 0 8px">What goes in each field</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Form field</th><th>What to enter</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Caller ID</td><td>The phone number the customer called from</td></tr>
+        <tr><td class="term">Order #</td><td>The customer's order number</td></tr>
+        <tr><td class="term">Phoenix Link</td><td>The link to the customer's page in <b>Reign</b> (the form still calls it Phoenix)</td></tr>
+        <tr><td class="term">Store</td><td>The brand the membership belongs to</td></tr>
+        <tr><td class="term">Reason</td><td>Why the customer is cancelling or asking for a refund (table below)</td></tr>
+        <tr><td class="term">Request</td><td>What you did on the call (table below)</td></tr>
+        <tr><td class="term">Amount</td><td>The total refund in dollars. 0 if there was no refund</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 style="margin:22px 0 8px">Request: what you did</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Request</th><th>Choose it when</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Apply Discount</td><td>The customer accepted the Retention Offer. The membership stays active at 65% off. Amount 0.</td></tr>
+        <tr><td class="term">Cancel</td><td>You cancelled the membership, no refund.</td></tr>
+        <tr><td class="term">Cancel and Refund</td><td>You cancelled the membership and refunded charges. Put the total of everything refunded in Amount (Critical Zone charges, plus 50% or 100% of any older charges).</td></tr>
+        <tr><td class="term">Refund</td><td>The membership was already cancelled, and you refunded charges.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 style="margin:22px 0 8px">Reason: why the customer called</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Reason</th><th>Choose it when</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Unaware</td><td>They didn't know about the membership. The most common reason.</td></tr>
+        <tr><td class="term">Not Needed</td><td>They knew about it but don't need or want it.</td></tr>
+        <tr><td class="term">Gift Giver/One-Time Purchase</td><td>They only meant to buy once, or bought the order as a gift.</td></tr>
+        <tr><td class="term">Escalations/BBB/Dispute/Legal</td><td>Every Level 3 call: insisted after the offer, asked for a supervisor, mentioned the bank, a lawyer, the BBB or reviews, or was shouting.</td></tr>
+        <tr><td class="term">Opened Chargeback</td><td>Reign shows, or the customer says, they already opened a dispute with their bank.</td></tr>
+        <tr><td class="term">Canceled/Returned Order</td><td>Their order was cancelled or returned, so the membership should have stopped (Retention Not Appropriate, missed cancellation).</td></tr>
+        <tr><td class="term">Miscarriage</td><td>Pregnancy loss (Retention Not Appropriate).</td></tr>
+        <tr><td class="term">Canceled Via Portal</td><td>They tried to cancel online, but it didn't work or the code never arrived.</td></tr>
+        <tr><td class="term">Discount Accepted</td><td>They accepted the Retention Offer (with Request "Apply Discount").</td></tr>
+        <tr><td class="term">Discount Denied</td><td>They turned down the Retention Offer and no other reason fits.</td></tr>
+        <tr><td class="term">Other</td><td>Type the situation, e.g. medical reason, product issue, death in the family.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- 11 BRANDS -->
+  <section id="brands">
+    <h2><span class="n">11</span>Brands</h2>
+    <p class="lede">The phone line that rang tells you which brand to answer as. Membership is billed every 28 days after the free trial. Say "every 28 days", not "every month".</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Brand</th><th>Phone line</th><th class="num">VIP rate</th><th class="num">Retention Offer rate</th><th class="num">Free trial</th><th>Support email</th></tr></thead>
+      <tbody>
+        <tr><td>Mamafique</td><td>(786) 767-7202</td><td class="num">$39.99</td><td class="num">$13.99</td><td class="num">14 days</td><td>support@mamafique.com</td></tr>
+        <tr><td>TrueHealthic</td><td>(786) 460-4782</td><td class="num">$49.99</td><td class="num">$17.50</td><td class="num">14 days</td><td>support@truehealthic.com</td></tr>
+        <tr><td>VitalBloo</td><td>(786) 371-2519 · (786) 432-6557</td><td class="num">$49.99</td><td class="num">$17.50</td><td class="num">10 days</td><td>support@vitalbloo.com</td></tr>
+        <tr><td>Wellvi</td><td>(754) 465-0232</td><td class="num">$49.99</td><td class="num">$17.50</td><td class="num">21 days</td><td>support@trywellvi.com</td></tr>
+        <tr><td>Hematos</td><td>(786) 755-3177</td><td class="num">$49.99</td><td class="num">$17.50</td><td class="num">21 days</td><td>support@myhematos.com</td></tr>
+        <tr><td>Hemaros</td><td>(754) 231-8007</td><td class="num">$49.99</td><td class="num">$17.50</td><td class="num">21 days</td><td>support@myhemaros.com</td></tr>
+        <tr><td>Hemaris</td><td>(786) 957-8866</td><td class="num">$49.99</td><td class="num">$17.50</td><td class="num">21 days</td><td>support@myhemaris.com</td></tr>
+        <tr><td>MyKarmi</td><td>(786) 839-4405</td><td class="num">$49.99</td><td class="num">$17.50</td><td class="num">21 days</td><td>support@mykarmi.com</td></tr>
+      </tbody>
+    </table></div>
+    <p class="hint">Hemaros replaced PureVitalic. If a caller mentions PureVitalic, treat it as Hemaros.</p>
+  </section>
+
+  <!-- 12 FAQS -->
+  <section id="faqs">
+    <h2><span class="n">12</span>FAQs</h2>
+    <p class="lede">The questions phone agents ask most. Open one to read the answer.</p>
+    <div class="faq-tools"><button class="btn" type="button" id="faq-open">Open all</button><button class="btn" type="button" id="faq-close">Close all</button></div>
+    <div class="faq">
+      <details><summary>Why do I refund all recent charges when the customer only mentioned one?</summary><div class="a">
+        <p>Every charge from the last 120 days (Critical Zone) can still be disputed with the bank. If you refund only the one they mentioned, they may find the others later and call their bank. Refunding all of them once they insist prevents that, and saves them a second call (GR-1).</p></div></details>
+      <details><summary>Why don't I mention the older charges?</summary><div class="a">
+        <p>Charges older than 120 days (Safe Zone) can no longer be disputed with the bank, so they're the charges we can save. If the customer doesn't bring them up, you don't either (GR-2).</p></div></details>
+      <details><summary>What's the difference between the Retention Offer and the 50% Refund Offer?</summary><div class="a">
+        <p>The <b>Retention Offer</b> keeps the membership <b>active</b> at 65% off. You offer it once, before cancelling.</p>
+        <p>The <b>50% Refund Offer</b> is a refund of half of the <b>older charges</b> (more than 120 days) the customer mentioned. It only comes up when they ask about older charges.</p></div></details>
+      <details><summary>The customer says "it's not on my order and I got no email". What do I say?</summary><div class="a">
+        <p>They're right: there's no confirmation email and no label on the order. Agree and apologize; don't point to the checkout page.</p>
+        <div class="say">You're right, and I'm sorry about that. The membership was included with your order, but I understand it wasn't clear. Let me take care of it for you.</div></div></details>
+      <details><summary>Can I offer free products instead of a refund?</summary><div class="a">
+        <p>No. On the phone the only offers are the Retention Offer (65% off) and the 50% Refund Offer on older charges.</p></div></details>
+      <details><summary>The customer asks for a supervisor. Do I have to transfer?</summary><div class="a">
+        <p>No. There's no need to transfer, because you can process the refund yourself. Use Script 9a: place them on a short hold, check in with your supervisor or team lead, then come back with the full refund.</p></div></details>
+      <details><summary>I can't tell if the customer is Level 1 or Level 2.</summary><div class="a">
+        <p>Choose Level 2. The flow is nearly the same, and you'll start by acknowledging their frustration, which never hurts.</p></div></details>
+      <details><summary>When do I confirm the refund or cancellation?</summary><div class="a">
+        <p>On the call, as soon as you decide it (Script 10). Your form submission is the request, and our team processes it within 24 hours. Refunds reach the card in 3–5 business days, depending on the bank.</p></div></details>
+      <details><summary>Reign shows dispute flags (Chargeback, RDR, CDRN, Ethoca, NMI). What do they mean?</summary><div class="a">
+        <p>The customer has already contacted their bank about that charge. We never contest disputes. A flagged charge already marked Refunded needs nothing more. A flagged charge not marked Refunded is included in the refund. If the customer mentions the dispute, it's Level 3.</p></div></details>
+      <details><summary>The customer tried to cancel online but it didn't work.</summary><div class="a">
+        <p>Cancel for them without the Retention Offer; the cancel page already showed it. See the "Tried to cancel online" scenario.</p></div></details>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  const Q = {
+    level:[['L1','Level 1 · Calm, inquiring'],['L2','Level 2 · Upset'],['L3','Level 3 · Escalation / High-Risk']],
+    type:[['STD','Standard'],['OTP','One-Time Purchase or Gift'],['RNA','Retention Not Appropriate'],['DSC','Discounted Rate']],
+    req:[['CI','Charge Inquiry: just asking'],['CO','Cancel Only'],['CR','Cancel + Refund']],
+    ch:[['NO','No, only recent charges'],['MIX','Yes, and I know which ones'],['UNC','Yes, but unclear which ones']]
+  };
+  const lvCls = {L1:'l1',L2:'l2',L3:'l3'};
+  const levelHints = {
+    L1:'Calm or confused, asking about a charge they saw on their statement.',
+    L2:'Frustrated or annoyed, but still talking with you and listening.',
+    L3:'Still insists after an offer, asks for a supervisor, mentions bank, lawyer, BBB or reviews, or is shouting.'
+  };
+  const typeHints = {
+    STD:'A regular customer who ordered for themselves. None of the other types apply.',
+    OTP:'Meant to buy only once, or bought the order as a gift for someone else. Any brand.',
+    RNA:'Retention isn\'t appropriate: order cancelled or returned, product problem, medical reason, pregnancy loss, death in the family or family emergency.',
+    DSC:'Their subscription rate has already been discounted to 65% off.'
+  };
+  let S = {level:'L1', type:'STD', req:'CR', ch:'NO'};
+  try { const s = JSON.parse(localStorage.getItem('vipPhonePath2')||'null'); if(s && Q.type.some(t=>t[0]===s.type)) S = Object.assign(S, s); } catch(e){}
+  const chip = (t, c='') => `<span class="chip ${c}">${t}</span>`;
+
+  function build(){
+    document.querySelectorAll('.opts').forEach(box=>{
+      const k = box.dataset.q;
+      box.innerHTML = Q[k].map(([c,l])=>`<button type="button" data-k="${k}" data-v="${c}" aria-pressed="${S[k]===c}"><span>${l}</span></button>`).join('');
+    });
+    document.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{ S[b.dataset.k]=b.dataset.v; render(); }));
+  }
+  function step(t, d, say, br){
+    let h = `<li><div><div class="step-t">${t}</div>`;
+    if(d) h += `<div class="step-d">${d}</div>`;
+    if(say) h += `<div class="say">${say}</div>`;
+    if(br) h += `<div class="br">${br.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`;
+    return h + '</div></li>';
+  }
+  const VALUE = 'I can see the charge is for the [Brand] VIP membership, and I\'m sorry that wasn\'t clear. It was included with your order, and after the free trial it renews every 28 days. As a member you get member-only pricing, free shipping and early access to new products and sales.';
+  const OFFER = 'Since you\'re already a member, what I can do is keep your membership at 65% off, so instead of $49.99 you\'d pay $17.50 every 28 days and keep all the member benefits. Would you like me to keep it active at that rate?';
+  const CANCEL = 'No problem at all. I\'ve cancelled your VIP membership effective today, so you won\'t be charged again.';
+  const REFUND_CZ = 'I understand. I\'ve cancelled your membership, so there won\'t be any more charges, and I\'ve processed a full refund for your membership charges from [months], $[amount] in total. You\'ll see it on your card within 3 to 5 business days.';
+  const RSO = 'Unfortunately, I\'m not able to refund the earlier charges from [months] in full, because the membership benefits were active and available to you during those months. What I can do is refund 50% of those charges, which is $[amount]. Would that work for you?';
+  const FULL = 'I completely understand, and I\'m sorry for the frustration. I\'ve cancelled your membership and processed a full refund of $[total]. It will be back on your card within 3 to 5 business days, and you won\'t be charged again.';
+  const ASK = 'I want to make sure I look at the right charges. Since when have you been seeing these charges, or which ones are you asking about?';
+
+  const offerStep = () => step('Offer the Retention Offer once (65% off)', 'Mamafique: $13.99 instead of $39.99. Offer it once only. (Script 4)', OFFER,
+    [['Accepts','Confirm the new rate. Log Request "Apply Discount", Reason "Discount Accepted". Close the call.'],['Declines','Go to the next step. Don\'t repeat the offer.'],['Escalates','Switch to Level 3.']]);
+  const rsoStep = () => step('Offer 50% on the older charges they mentioned', 'Critical Zone charges are already refunded in full. Now the older Safe Zone charges they brought up. (Script 7)', RSO,
+    [['Accepts','Amount = Critical Zone total + 50% of the older charges.'],['Still insists or escalates','Escalation (GR-3): refund the older charges in full too (Script 9). Amount = everything refunded. Reason = "Escalations/BBB/Dispute/Legal".']]);
+
+  function compute(){
+    const {type, level, req, ch} = S;
+    const notes = []; const steps = []; let form = '', reason = type==='OTP' ? 'Gift Giver/One-Time Purchase' : 'Unaware';
+
+    if(level==='L3'){
+      notes.push(['n3','Escalation / High-Risk: no more offers, don\'t push back, refund in full (GR-3).']);
+      steps.push(step('If they asked for a supervisor, use the hold script', 'Place them on a short hold, check in with your supervisor or team lead, then come back. There is no need to transfer. (Script 9a)', 'I understand. Let me speak with my supervisor quickly. May I place you on a brief hold?'));
+      if(ch==='UNC'){ steps.push(step('Cancel and refund every VIP charge, any age', 'You don\'t know which older charges they mean, so refund all of them.', FULL)); form='Cancel and Refund'; }
+      else if(ch==='MIX'){ steps.push(step('Cancel and refund all Critical Zone charges and every older charge they mentioned, in full', 'Whatever the age. A flagged charge not marked Refunded is included. (Script 9)', FULL)); form='Cancel and Refund'; }
+      else { steps.push(step('Cancel and refund every Critical Zone charge in full', 'Every charge from the last 120 days, mentioned or not. A flagged charge not marked Refunded is included. (Script 9)', FULL)); form='Cancel and Refund'; }
+      return {notes, steps, form, reason:'Escalations/BBB/Dispute/Legal'};
+    }
+
+    if(type==='RNA'){
+      notes.push(['na','Retention Not Appropriate: no Retention Offer and no 50% offer. Be kind and resolve it.']);
+      steps.push(step('Acknowledge their situation, then explain the charge', '', 'I\'m so sorry to hear that. Let me take care of this for you right away.'));
+      if(req==='CR'){
+        if(ch==='MIX'){ steps.push(step('Cancel and refund all Critical Zone charges and every older charge they mentioned, in full', 'No 50% step for this customer type.', FULL)); form='Cancel and Refund'; }
+        else { steps.push(step('Cancel and refund every Critical Zone charge in full', 'Every charge from the last 120 days, mentioned or not.', REFUND_CZ)); form='Cancel and Refund';
+          if(ch==='UNC'){ steps.push(step('Ask which older charges they mean, then refund those in full too', 'Add them to the Amount in the form.', ASK)); } }
+      } else if(req==='CO'){ steps.push(step('Cancel the membership', 'If they then ask for a refund, refund every Critical Zone charge in full.', CANCEL)); form='Cancel'; }
+      else { steps.push(step('Answer their question', 'Explain the charge. If they then ask to cancel or for a refund, choose that request above.', VALUE)); form=''; }
+      return {notes, steps, form, reason:''};
+    }
+
+    // STD, OTP, DSC
+    if(level==='L2') steps.push(step('Acknowledge their frustration first', 'Let them finish. Don\'t interrupt or argue.', 'I completely understand why you\'re frustrated, and I\'m sorry about this. Let me explain and take care of it for you.'));
+    if(type==='DSC'){
+      notes.push(['na','Discounted Rate: they already have 65% off, so don\'t offer it again.']);
+      steps.push(step('Explain the charge and their discounted rate', '', 'I can see your VIP membership is already at our discounted member rate of $17.50 every 28 days [Mamafique: $13.99].'));
+    } else {
+      steps.push(step('Explain the charge and the VIP value', type==='OTP' ? 'For a one-time or gift buyer, focus on member pricing and free shipping on their next gift or occasional order. (Script 3)' : 'Never point to the checkout page. (Script 3)', VALUE));
+      steps.push(offerStep());
+    }
+
+    if(req==='CO'){ steps.push(step('Declined: cancel the membership', 'No refund unless they ask. If they then insist on a refund, choose Cancel + Refund above. (Script 5)', CANCEL)); form='Cancel'; }
+    else if(req==='CI'){ steps.push(step('Declined, but no cancellation asked', 'The membership stays active. If they ask to cancel or for a refund, choose that request above.')); form=''; }
+    else {
+      steps.push(step('They insist on a refund: cancel and refund every Critical Zone charge in full', 'Every charge from the last 120 days, even ones they didn\'t mention (GR-1). Don\'t mention older charges (GR-2). (Script 6)', REFUND_CZ));
+      if(ch==='MIX'){ steps.push(rsoStep()); form='Cancel and Refund'; }
+      else if(ch==='UNC'){ steps.push(step('Ask which older charges they mean', 'Then offer 50% on those (Script 7). (Script 8)', ASK)); steps.push(rsoStep()); form='Cancel and Refund'; }
+      else form='Cancel and Refund';
+    }
+    return {notes, steps, form, reason};
+  }
+
+  const FORM = 'https://forms.gle/x63E547JwaGNcF3MA';
+  const formLink = `<a class="btn" href="${FORM}" target="_blank" rel="noopener">Open the VIP Tracker form</a>`;
+
+  function render(){
+    document.querySelectorAll('.opts button').forEach(b=>b.setAttribute('aria-pressed', S[b.dataset.k]===b.dataset.v));
+    document.getElementById('type-hint').textContent = typeHints[S.type];
+    document.getElementById('level-hint').textContent = levelHints[S.level];
+    try { localStorage.setItem('vipPhonePath2', JSON.stringify(S)); } catch(e){}
+    const r = compute();
+    const lab = (k)=>Q[k].find(x=>x[0]===S[k])[1];
+    let h = `<div class="pathcode">${chip(lab('level'), lvCls[S.level])}${chip(lab('type'),'ty')}${chip(lab('req'))}</div>`;
+    r.notes.forEach(([c,t])=> h += `<div class="note ${c}">${t}</div>`);
+    h += `<ol class="steps">${r.steps.join('')}</ol>`;
+    let hint = '';
+    if(S.level==='L3') hint = 'If Reign shows the customer already opened a dispute or chargeback, choose "Opened Chargeback" instead.';
+    else if(S.type==='RNA') hint = 'Choose the closest: "Canceled/Returned Order", "Miscarriage", or "Other" and type the situation (e.g. medical, product issue, death in the family).';
+    else if(S.type==='STD') hint = 'Use "Not Needed" instead if they knew about the membership but don\'t need it.';
+    const offered = S.level!=='L3' && S.type!=='RNA' && S.type!=='DSC';
+    const accLine = offered ? '<br><span class="hint">If they accepted the Retention Offer instead: Request = Apply Discount, Reason = Discount Accepted.</span>' : '';
+    if(r.form){
+      h += `<div class="formline"><b>Then log it in the VIP Tracker form:</b><br>Request: <b>${r.form}</b><br>Reason: <b>${r.reason || 'see below'}</b>${hint ? '<br><span class="hint">'+hint+'</span>' : ''}<br>Amount: the total refund in dollars (0 if none)${accLine}<div class="formbar">${formLink}</div></div>`;
+    } else {
+      h += `<div class="formline"><b>Nothing to log</b> if the membership stays as it is. If they then ask to cancel or for a refund, choose that request above.${accLine}<div class="formbar">${formLink}</div></div>`;
+    }
+    h += `<div class="status">Always confirm the outcome on the call before ending (Script 10). If the call escalates at any point, switch to Level 3.</div>`;
+    document.getElementById('result').innerHTML = h;
+  }
+
+  const SC = [
+    ['Missed cancellation', ['The customer cancelled or returned their whole order earlier, so the membership should have stopped then, but it kept charging.','Find the date in Reign or the Shopify notes.','Refund every VIP charge after that date in full, any age, mentioned or not. No offers.','Log Request "Cancel and Refund", Reason "Canceled/Returned Order".']],
+    ['Dispute flags in Reign', ['A flag (Chargeback, RDR, CDRN, Ethoca, NMI) means the customer already contacted their bank about that charge.','We never contest disputes.','Flag already marked Refunded → nothing more to refund.','Flag not marked Refunded → include it in the refund.','Customer mentions the dispute → Level 3.','Log Reason "Opened Chargeback".']],
+    ['Declined charge', ['The charge didn\'t go through. Any pending amount is released by their bank in 3–7 business days.','Cancel the membership right away, no Retention Offer.','Earlier charges they want refunded → follow their level.']],
+    ['Several lines on the bank statement', ['Usually failed retry attempts, not separate charges.','Explain they didn\'t go through and will be released by the bank.']],
+    ['Tried to cancel online', ['Includes "the code never arrived".','Cancel for them without the Retention Offer; the cancel page already showed it.','Insists on a refund → follow their level, without the offer. Log Reason "Canceled Via Portal".']],
+    ['Still in the free trial', ['They haven\'t been charged yet.','Level 1 → explain the value and offer once. Declined → cancel.','Retention Not Appropriate, Level 2 or Level 3 → cancel right away.','Confirm no charge will be made.']],
+    ['Caller isn\'t the account holder', ['A spouse or family member can cancel if they give the account holder\'s full name and the order number or email.','Refunds always go back to the original card.','Can\'t verify → ask the account holder to call back or email the brand\'s support address.']],
+    ['Bank calling for the customer', ['Verify the cardholder name, the last 4 digits of the card, and the charge dates and amounts.','Everything matches → Level 3, full refund.','Doesn\'t match → ask them to email the brand\'s support address with the details.']],
+    ['Customer asks for a supervisor', ['There\'s no need to transfer, because you can process the refund yourself.','"I understand. Let me speak with my supervisor quickly. May I place you on a brief hold?"','Hold 1–2 minutes and check in with your supervisor or team lead.','"Thank you for holding. I spoke with my supervisor, and there\'s no need to transfer you. I\'ve cancelled your membership and processed a full refund of $[total]."','Log Reason "Escalations/BBB/Dispute/Legal".']],
+    ['"I never authorized this"', ['Don\'t argue or mention the checkout page.','Apologize that it wasn\'t clear, explain the value, offer once.','Still insists → full refund (Level 3).']],
+    ['Customer demands proof they agreed', ['Don\'t argue. Focus on solving it: the cancellation and the refund.','If they want something in writing, give them the brand\'s support email.']],
+    ['"How long has this been going on?"', ['Tell them when the charges started.','Critical Zone charges are refunded in full if they insist.','Older charges they now bring up → 50% offer. Still insists → full refund.']],
+    ['Customer asks for interest', ['We can\'t pay interest. Decline politely and confirm the refund amount.']],
+    ['Email or card change', ['Phone can\'t change account details.','Email change → give the brand\'s support email.','A card can\'t be changed: placing a new order with the new card creates a new account.']],
+    ['Account not found', ['Ask, neutrally, whether a family member might have ordered with their card.','Don\'t suggest they placed the order themselves.']],
+    ['Call drops', ['If you already agreed an outcome with the customer, log it exactly as agreed.','If nothing was agreed, there is nothing to log.']],
+    ['Wants it in writing', ['"If you\'d like a written confirmation, please email [support email] with your order number and the team will reply."','Still log the call as usual.']]
+  ];
+  function renderCards(f){
+    const q = (f||'').trim().toLowerCase();
+    const list = SC.filter(([t,b])=> !q || (t+' '+b.join(' ')).toLowerCase().includes(q));
+    document.getElementById('cards').innerHTML = list.length ? list.map(([t,b])=>`<details${q?' open':''}><summary>${t}</summary><div class="a"><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`).join('') : '<p class="hint">No match. Follow the Ground Rules, and give the brand\'s support email if you can\'t resolve it on the call.</p>';
+  }
+  document.getElementById('sfilter').addEventListener('input', e=>renderCards(e.target.value));
+  document.getElementById('faq-open').addEventListener('click',()=>document.querySelectorAll('.faq details').forEach(d=>d.open=true));
+  document.getElementById('faq-close').addEventListener('click',()=>document.querySelectorAll('.faq details').forEach(d=>d.open=false));
+  document.getElementById('sc-open').addEventListener('click',()=>document.querySelectorAll('#cards details').forEach(d=>d.open=true));
+  document.getElementById('sc-close').addEventListener('click',()=>document.querySelectorAll('#cards details').forEach(d=>d.open=false));
+  // highlight the section in view
+  const links = [...document.querySelectorAll('nav.sections a')];
+  const secs = links.map(a=>document.querySelector(a.getAttribute('href')));
+  let ticking = false;
+  function spy(){
+    ticking = false;
+    let cur = 0;
+    secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top <= 140) cur = i; });
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = secs.length - 1;
+    links.forEach((a,i)=>{ const on = i===cur; a.classList.toggle('active', on); if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+    const act = links[cur]; const nav = act.parentElement;
+    if(nav.scrollWidth > nav.clientWidth) nav.scrollLeft = act.offsetLeft - nav.clientWidth/2 + act.clientWidth/2;
+  }
+  window.addEventListener('scroll', ()=>{ if(!ticking){ ticking = true; requestAnimationFrame(spy); } }, {passive:true});
+  build(); render(); renderCards(''); spy();
+})();
+</script>
+</body>
+</html>
